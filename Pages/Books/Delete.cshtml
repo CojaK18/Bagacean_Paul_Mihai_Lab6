@@ -1,0 +1,20 @@
+@page "{id:int}"
+@model DeleteModel
+@{ ViewData["Title"] = "Șterge carte"; }
+<h1>Șterge carte</h1>
+<div asp-validation-summary="ModelOnly"></div>
+<dl>
+    <dt>@Html.DisplayNameFor(m => m.Item.Title)</dt>
+    <dd>@Model.Item.Title</dd>
+    <dt>@Html.DisplayNameFor(m => m.Item.AuthorID)</dt>
+    <dd>@Model.Item.Author?.FullName</dd>
+    <dt>@Html.DisplayNameFor(m => m.Item.PublisherID)</dt>
+    <dd>@Model.Item.Publisher?.PublisherName</dd>
+    <dt>@Html.DisplayNameFor(m => m.Item.PublishingDate)</dt>
+    <dd>@Model.Item.PublishingDate.ToString("dd.MM.yyyy")</dd>
+    <dt>@Html.DisplayNameFor(m => m.Item.Price)</dt>
+    <dd>@Model.Item.Price.ToString("F2")</dd>
+    <dt>Categorii</dt>
+    <dd><partial name="_Categories" model="Model.Item" /></dd>
+</dl>
+<form method="post" class="actions"><button class="danger">Confirmă ștergerea</button><a asp-page="Index">Anulează</a></form>

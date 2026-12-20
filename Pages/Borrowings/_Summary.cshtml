@@ -1,0 +1,7 @@
+@model Bagacean_Paul_Mihai_Lab6.Models.Borrowing
+<dl>
+    <dt>Membru</dt><dd>@Model.Member?.FullName</dd>
+    <dt>Carte</dt><dd>@Model.Book?.Title</dd>
+    <dt>Autor</dt><dd>@Model.Book?.Author?.FullName</dd>
+    <dt>Data returnării</dt><dd>@Model.ReturnDate.ToString("dd.MM.yyyy")</dd>
+</dl>

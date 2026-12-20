@@ -1,0 +1,11 @@
+@page
+@model CreateModel
+@{ ViewData["Title"] = "Adaugă editură"; }
+<h1>Adaugă editură</h1>
+<div asp-validation-summary="ModelOnly"></div>
+<form method="post" class="panel">
+    <label asp-for="Item.PublisherName"></label>
+    <input asp-for="Item.PublisherName" required />
+    <span asp-validation-for="Item.PublisherName"></span>
+    <div class="actions"><button>Salvează</button><a asp-page="Index">Anulează</a></div>
+</form>

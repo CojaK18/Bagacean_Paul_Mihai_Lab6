@@ -1,0 +1,35 @@
+@page "{id:int?}"
+@model IndexModel
+@{ ViewData["Title"] = "Edituri"; }
+<div class="bar"><h1>Edituri</h1><a class="button" asp-page="Create">Adaugă editură</a></div>
+<div class="scroll">
+<table>
+<thead><tr>
+    <th>@Html.DisplayNameFor(m => m.Items[0].PublisherName)</th>
+    <th>Acțiuni</th>
+</tr></thead>
+<tbody>
+@foreach (var item in Model.Items)
+{
+    <tr class="@(Model.Selected?.ID == item.ID ? "selected" : "")">
+        <td><a asp-page="./Index" asp-route-id="@item.ID" asp-fragment="carti">@item.PublisherName</a></td>
+        <td>
+            <a asp-page="./Index" asp-route-id="@item.ID" asp-fragment="carti">Selectează</a>
+            <a asp-page="Details" asp-route-id="@item.ID">Detalii</a>
+            <a asp-page="Edit" asp-route-id="@item.ID">Editează</a>
+            <a class="danger" asp-page="Delete" asp-route-id="@item.ID">Șterge</a>
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+@if (Model.Items.Count == 0) { <p>Nu există rezultate.</p> }
+</div>
+
+@if (Model.Selected != null)
+{
+    <section id="carti">
+        <h2>Cărți · @Model.Selected.PublisherName</h2>
+        <partial name="_RelatedBooks" model="Model.PublisherData.Books" />
+    </section>
+}

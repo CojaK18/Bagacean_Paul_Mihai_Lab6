@@ -1,0 +1,11 @@
+@page "{id:int}"
+@model EditModel
+@{ ViewData["Title"] = "Editează categorie"; }
+<h1>Editează categorie</h1>
+<div asp-validation-summary="ModelOnly"></div>
+<form method="post" class="panel">
+    <label asp-for="Item.CategoryName"></label>
+    <input asp-for="Item.CategoryName" required />
+    <span asp-validation-for="Item.CategoryName"></span>
+    <div class="actions"><button>Salvează</button><a asp-page="Index">Anulează</a></div>
+</form>

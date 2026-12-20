@@ -1,0 +1,20 @@
+@page "{id:int}"
+@model DetailsModel
+@{ ViewData["Title"] = "Detalii carte"; }
+<h1>Detalii carte</h1>
+<div asp-validation-summary="ModelOnly"></div>
+<dl>
+    <dt>@Html.DisplayNameFor(m => m.Item.Title)</dt>
+    <dd>@Model.Item.Title</dd>
+    <dt>@Html.DisplayNameFor(m => m.Item.AuthorID)</dt>
+    <dd>@Model.Item.Author?.FullName</dd>
+    <dt>@Html.DisplayNameFor(m => m.Item.PublisherID)</dt>
+    <dd>@Model.Item.Publisher?.PublisherName</dd>
+    <dt>@Html.DisplayNameFor(m => m.Item.PublishingDate)</dt>
+    <dd>@Model.Item.PublishingDate.ToString("dd.MM.yyyy")</dd>
+    <dt>@Html.DisplayNameFor(m => m.Item.Price)</dt>
+    <dd>@Model.Item.Price.ToString("F2")</dd>
+    <dt>Categorii</dt>
+    <dd><partial name="_Categories" model="Model.Item" /></dd>
+</dl>
+<div class="actions"><a asp-page="Edit" asp-route-id="@Model.Item.ID">Editează</a><a asp-page="Index">Înapoi la listă</a></div>

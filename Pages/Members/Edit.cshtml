@@ -1,0 +1,23 @@
+@page "{id:int}"
+@model EditModel
+@{ ViewData["Title"] = "Editează membru"; }
+<h1>Editează membru</h1>
+<div asp-validation-summary="ModelOnly"></div>
+<form method="post" class="panel">
+    <label asp-for="Item.FirstName"></label>
+    <input asp-for="Item.FirstName" />
+    <span asp-validation-for="Item.FirstName"></span>
+    <label asp-for="Item.LastName"></label>
+    <input asp-for="Item.LastName" />
+    <span asp-validation-for="Item.LastName"></span>
+    <label asp-for="Item.Email"></label>
+    <input asp-for="Item.Email" readonly />
+    <span asp-validation-for="Item.Email"></span>
+    <label asp-for="Item.Adress"></label>
+    <input asp-for="Item.Adress" />
+    <span asp-validation-for="Item.Adress"></span>
+    <label asp-for="Item.Phone"></label>
+    <input asp-for="Item.Phone" />
+    <span asp-validation-for="Item.Phone"></span>
+    <div class="actions"><button>Salvează</button><a asp-page="Index">Anulează</a></div>
+</form>

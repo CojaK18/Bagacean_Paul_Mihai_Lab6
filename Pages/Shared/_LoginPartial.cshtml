@@ -1,0 +1,10 @@
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <span>@User.Identity.Name</span>
+    <form method="post" asp-area="Identity" asp-page="/Account/Logout"><button>Ieșire</button></form>
+}
+else
+{
+    <a asp-area="Identity" asp-page="/Account/Register">Înregistrare</a>
+    <a asp-area="Identity" asp-page="/Account/Login">Autentificare</a>
+}

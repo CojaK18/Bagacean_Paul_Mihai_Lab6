@@ -1,0 +1,41 @@
+* { box-sizing:border-box }
+body { margin:0; background:#faf8f2; color:#183934; font:16px/1.5 system-ui,sans-serif }
+header { background:#143e38 }
+main,nav { width:min(1120px,94%); margin:auto }
+nav,.bar,.actions { display:flex; align-items:center; gap:1rem; flex-wrap:wrap }
+nav { padding:1.2rem 0 }
+nav a { color:white; text-decoration:none }
+.brand { margin-right:auto; font: bold 1.65rem Georgia }
+main { padding:3rem 0 }
+h1 { font:normal clamp(2rem,5vw,3rem) Georgia; margin:0 auto 1.5rem 0 }
+.bar { margin-bottom:1.5rem }
+.bar h1 { margin-bottom:0 }
+a { color:#126154; text-underline-offset:4px }
+a:hover { text-decoration:underline }
+button,.button,input,select { font:inherit; border:1px solid #acbdb4; border-radius:6px; padding:.6rem .9rem }
+button,.button { background:#176454; color:white; cursor:pointer; text-decoration:none; border-color:transparent }
+button:hover,.button:hover { background:#103f36 }
+.panel,dl,.scroll { background:white; border:1px solid #deded5; border-radius:10px }
+.scroll { overflow:auto }
+table { width:100%; border-collapse:collapse; text-align:left }
+td,th { padding:1rem; border-bottom:1px solid #ebeae5 }
+th { background:#e9eee7; font-size:.9rem }
+td:last-child { white-space:nowrap; text-align:right }
+td a { margin-left:.7rem }
+.panel,dl { padding:1.5rem; max-width:540px }
+label,dt { display:block; font-weight:600 }
+.panel input,.panel select { display:block; width:100%; margin:.3rem 0 1rem }
+dd { margin:0 0 1rem }
+.validation-summary-errors,.field-validation-error,.danger { color:#a03520 }
+button.danger { background:#a03520; color:white }
+
+.tag { display:inline-block; background:#e9eee7; padding:.2rem .55rem; margin:.15rem; border-radius:5px; font-size:.88rem }
+fieldset { border:1px solid #acbdb4; border-radius:6px; margin:1rem 0 }
+fieldset label { font-weight:400; cursor:pointer; padding:.25rem }
+.panel input[type=checkbox] { width:1rem; height:1rem; display:inline; margin:0 .4rem 0 0; accent-color:#176454 }
+
+.selected { background:#deefe6; box-shadow:inset 4px 0 #176454 }
+#carti { margin-top:2rem; scroll-margin-top:1rem }
+#carti td:last-child { text-align:left }
+th a { white-space:nowrap }
+input[type=search] { flex:1; min-width:14rem }

@@ -1,0 +1,14 @@
+@model BorrowingPageModel
+<form method="post" class="panel">
+    <div asp-validation-summary="ModelOnly"></div>
+    <label asp-for="Item.MemberID"></label>
+    <select asp-for="Item.MemberID" asp-items="Model.Members" required><option value="">Alege membrul</option></select>
+    <span asp-validation-for="Item.MemberID"></span>
+    <label asp-for="Item.BookID"></label>
+    <select asp-for="Item.BookID" asp-items="Model.Books" required><option value="">Alege cartea</option></select>
+    <span asp-validation-for="Item.BookID"></span>
+    <label asp-for="Item.ReturnDate"></label>
+    <input asp-for="Item.ReturnDate" required />
+    <span asp-validation-for="Item.ReturnDate"></span>
+    <div class="actions"><button>Salvează</button><a asp-page="Index">Anulează</a></div>
+</form>

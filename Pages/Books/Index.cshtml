@@ -1,0 +1,47 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Cărți"; }
+<div class="bar"><h1>Cărți</h1><a class="button" asp-page="Create">Adaugă carte</a></div>
+<form method="get" class="bar">
+    <label asp-for="SearchString">Titlu sau autor</label>
+    <input type="search" asp-for="SearchString" placeholder="Ex. Dune sau Frank Herbert" />
+    <input type="hidden" asp-for="SortOrder" />
+    <label asp-for="AuthorID">Autor</label>
+    <select asp-for="AuthorID" asp-items="Model.Authors"><option value="">Toți autorii</option></select>
+    <button>Caută</button>
+    <a asp-page="Index">Resetează</a>
+</form>
+<div class="scroll">
+<table>
+<thead><tr>
+    <th><a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort"
+        asp-route-searchString="@Model.SearchString" asp-route-authorID="@Model.AuthorID">Titlu @(Model.SortOrder == "title_desc" ? "↓" : Model.SortOrder is "author" or "author_desc" ? "↕" : "↑")</a></th>
+    <th><a asp-page="./Index" asp-route-sortOrder="@Model.AuthorSort"
+        asp-route-searchString="@Model.SearchString" asp-route-authorID="@Model.AuthorID">Autor @(Model.SortOrder == "author_desc" ? "↓" : Model.SortOrder == "author" ? "↑" : "↕")</a></th>
+    <th>@Html.DisplayNameFor(m => m.Items[0].PublisherID)</th>
+    <th>@Html.DisplayNameFor(m => m.Items[0].PublishingDate)</th>
+    <th>@Html.DisplayNameFor(m => m.Items[0].Price)</th>
+    <th>Categorii</th>
+    <th>Acțiuni</th>
+</tr></thead>
+<tbody>
+@foreach (var item in Model.Items)
+{
+    <tr>
+        <td>@item.Title</td>
+        <td>@item.Author?.FullName</td>
+        <td>@item.Publisher?.PublisherName</td>
+        <td>@item.PublishingDate.ToString("dd.MM.yyyy")</td>
+        <td>@item.Price.ToString("F2")</td>
+        <td><partial name="_Categories" model="item" /></td>
+        <td>
+            <a asp-page="Details" asp-route-id="@item.ID">Detalii</a>
+            <a asp-page="Edit" asp-route-id="@item.ID">Editează</a>
+            <a class="danger" asp-page="Delete" asp-route-id="@item.ID">Șterge</a>
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+@if (Model.Items.Count == 0) { <p>Nu există rezultate.</p> }
+</div>

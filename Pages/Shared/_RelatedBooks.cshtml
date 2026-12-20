@@ -1,0 +1,22 @@
+@model IReadOnlyList<Bagacean_Paul_Mihai_Lab6.Models.Book>
+@if (Model.Count == 0)
+{
+    <p>Nu există cărți asociate.</p>
+}
+else
+{
+    <div class="scroll">
+        <table>
+            <thead><tr><th>Titlu</th><th>Autor</th></tr></thead>
+            <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td><a asp-page="/Books/Details" asp-route-id="@book.ID">@book.Title</a></td>
+                    <td>@book.Author?.FullName</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

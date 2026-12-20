@@ -1,0 +1,30 @@
+@page
+@model RegisterModel
+@{ ViewData["Title"] = "Înregistrare"; }
+<h1>Înregistrare</h1>
+<form method="post" class="panel">
+    <div asp-validation-summary="ModelOnly"></div>
+    <label asp-for="Profile.FirstName"></label>
+    <input asp-for="Profile.FirstName" />
+    <span asp-validation-for="Profile.FirstName"></span>
+    <label asp-for="Profile.LastName"></label>
+    <input asp-for="Profile.LastName" />
+    <span asp-validation-for="Profile.LastName"></span>
+    <label asp-for="Profile.Email"></label>
+    <input asp-for="Profile.Email" />
+    <span asp-validation-for="Profile.Email"></span>
+    <label asp-for="Profile.Adress"></label>
+    <input asp-for="Profile.Adress" />
+    <span asp-validation-for="Profile.Adress"></span>
+    <label asp-for="Profile.Phone"></label>
+    <input asp-for="Profile.Phone" />
+    <span asp-validation-for="Profile.Phone"></span>
+    <label asp-for="Password"></label>
+    <input asp-for="Password" />
+    <span asp-validation-for="Password"></span>
+    <label asp-for="ConfirmPassword"></label>
+    <input asp-for="ConfirmPassword" />
+    <span asp-validation-for="ConfirmPassword"></span>
+    <p>Minimum 6 caractere, cu majusculă, minusculă, cifră și simbol.</p>
+    <button>Înregistrare</button>
+</form>

@@ -1,0 +1,14 @@
+@page
+@model LoginModel
+@{ ViewData["Title"] = "Autentificare"; }
+<h1>Autentificare</h1>
+<form method="post" class="panel">
+    <div asp-validation-summary="ModelOnly"></div>
+    <label asp-for="Email"></label>
+    <input asp-for="Email" />
+    <span asp-validation-for="Email"></span>
+    <label asp-for="Password"></label>
+    <input asp-for="Password" />
+    <span asp-validation-for="Password"></span>
+    <button>Autentificare</button>
+</form>

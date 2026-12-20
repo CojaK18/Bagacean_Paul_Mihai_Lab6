@@ -1,0 +1,6 @@
+@model Bagacean_Paul_Mihai_Lab6.Models.Book
+@foreach (var link in Model.BookCategories.OrderBy(l => l.Category.CategoryName))
+{
+    <span class="tag">@link.CategoryID · @link.Category.CategoryName</span>
+}
+@if (Model.BookCategories.Count == 0) { <span>Fără categorie</span> }
