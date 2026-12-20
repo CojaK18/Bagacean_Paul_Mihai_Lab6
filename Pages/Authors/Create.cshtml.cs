@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bagacean_Paul_Mihai_Lab6.Pages.Authors;
 
+[Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
 public class CreateModel(LibraryContext db) : PageModel
 {
     public Models.Authors Item { get; set; } = new();

@@ -15,6 +15,7 @@ public abstract class BorrowingPageModel(LibraryContext db) : PageModel
     public SelectList Books { get; private set; } = default!;
 
     protected IQueryable<Borrowing> Loans => db.Borrowing.AsNoTracking()
+        .Where(x => User.IsInRole("Admin") || x.Member!.Email == User.Identity!.Name)
         .Include(x => x.Member).Include(x => x.Book).ThenInclude(b => b!.Author);
 
     protected async Task<IActionResult> LoadAsync(int id, bool edit = false)

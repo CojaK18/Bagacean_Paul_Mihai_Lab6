@@ -32,6 +32,12 @@ public class RegisterModel(UserManager<IdentityUser> users, LibraryIdentityConte
             foreach (var error in result.Errors) ModelState.AddModelError("", error.Description);
             return Page();
         }
+        var assignment = await users.AddToRoleAsync(user, "User");
+        if (!assignment.Succeeded)
+        {
+            ModelState.AddModelError("", "Rolul de utilizator nu a putut fi atribuit.");
+            return Page();
+        }
         db.Member.Add(new Member
         {
             FirstName = Profile.FirstName, LastName = Profile.LastName,

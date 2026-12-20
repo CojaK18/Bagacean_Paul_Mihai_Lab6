@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bagacean_Paul_Mihai_Lab6.Pages.Borrowings;
 
+[Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
 public class EditModel(LibraryContext db) : BorrowingPageModel(db)
 {
     public Task<IActionResult> OnGetAsync(int id) => LoadAsync(id, true);

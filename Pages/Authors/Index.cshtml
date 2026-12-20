@@ -1,7 +1,7 @@
 @page
 @model IndexModel
 @{ ViewData["Title"] = "Autori"; }
-<div class="bar"><h1>Autori</h1><a class="button" asp-page="Create">Adaugă autor</a></div>
+<div class="bar"><h1>Autori</h1>@if (User.IsInRole("Admin")) { <a class="button" asp-page="Create">Adaugă autor</a> }</div>
 <div class="scroll">
 <table>
 <thead><tr>
@@ -17,8 +17,8 @@
         <td>@item.LastName</td>
         <td>
             <a asp-page="Details" asp-route-id="@item.ID">Detalii</a>
-            <a asp-page="Edit" asp-route-id="@item.ID">Editează</a>
-            <a class="danger" asp-page="Delete" asp-route-id="@item.ID">Șterge</a>
+            @if (User.IsInRole("Admin")) { <a asp-page="Edit" asp-route-id="@item.ID">Editează</a> }
+            @if (User.IsInRole("Admin")) { <a class="danger" asp-page="Delete" asp-route-id="@item.ID">Șterge</a> }
         </td>
     </tr>
 }

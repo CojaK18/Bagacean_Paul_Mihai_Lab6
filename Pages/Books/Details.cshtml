@@ -17,4 +17,4 @@
     <dt>Categorii</dt>
     <dd><partial name="_Categories" model="Model.Item" /></dd>
 </dl>
-<div class="actions"><a asp-page="Edit" asp-route-id="@Model.Item.ID">Editează</a><a asp-page="Index">Înapoi la listă</a></div>
+<div class="actions">@if (User.IsInRole("Admin")) { <a asp-page="Edit" asp-route-id="@Model.Item.ID">Editează</a> }<a asp-page="Index">Înapoi la listă</a></div>

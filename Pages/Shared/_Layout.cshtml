@@ -11,11 +11,14 @@
     <a asp-area="" class="brand" asp-page="/Books/Index">Biblioteca</a>
     <a asp-area="" asp-page="/Books/Index">Cărți</a>
     <a asp-area="" asp-page="/Authors/Index">Autori</a>
-    <a asp-area="" asp-page="/Publishers/Index">Edituri</a>
-    <a asp-area="" asp-page="/Categories/Index">Categorii</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-area="" asp-page="/Publishers/Index">Edituri</a>
+        <a asp-area="" asp-page="/Categories/Index">Categorii</a>
+        <a asp-area="" asp-page="/Members/Index">Membri</a>
+    }
     @if (User.Identity?.IsAuthenticated == true)
     {
-        <a asp-area="" asp-page="/Members/Index">Membri</a>
         <a asp-area="" asp-page="/Borrowings/Index">Împrumuturi</a>
     }
     <partial name="/Pages/Shared/_LoginPartial.cshtml" />

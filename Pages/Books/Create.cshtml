@@ -5,7 +5,7 @@
 <div asp-validation-summary="ModelOnly"></div>
 <form method="post" class="panel">
     <label asp-for="Item.Title"></label>
-    <input asp-for="Item.Title" required />
+    <input asp-for="Item.Title" minlength="3" maxlength="150" required />
     <span asp-validation-for="Item.Title"></span>
     <label asp-for="Item.AuthorID"></label>
     <select asp-for="Item.AuthorID" asp-items="ViewBag.AuthorID"><option value="">Alege…</option></select>
@@ -17,7 +17,7 @@
     <input asp-for="Item.PublishingDate" required />
     <span asp-validation-for="Item.PublishingDate"></span>
     <label asp-for="Item.Price"></label>
-    <input asp-for="Item.Price" type="number" step="0.01" min="0" max="9999.99" required />
+    <input asp-for="Item.Price" type="number" step="0.01" min="0.01" max="500" required />
     <span asp-validation-for="Item.Price"></span>
     <fieldset>
         <legend>Categorii</legend>

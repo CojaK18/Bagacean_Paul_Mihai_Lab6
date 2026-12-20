@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bagacean_Paul_Mihai_Lab6.Pages.Books;
 
+[Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
 public class EditModel(LibraryContext db) : BookCategoriesPageModel
 {
     public Book Item { get; set; } = new();

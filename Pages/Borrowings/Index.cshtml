@@ -2,7 +2,7 @@
 @model IndexModel
 @{ ViewData["Title"] = "Împrumuturi"; }
 <h1>Împrumuturi</h1>
-<div class="bar"><a asp-page="Create" class="button">Adaugă împrumut</a></div>
+<div class="bar">@if (User.IsInRole("Admin")) { <a asp-page="Create" class="button">Adaugă împrumut</a> }</div>
 <div class="scroll"><table>
 <thead><tr><th>Membru</th><th>Carte</th><th>Autor</th><th>Data returnării</th><th>Acțiuni</th></tr></thead>
 <tbody>
@@ -13,8 +13,8 @@
         <td>@loan.Book?.Author?.FullName</td><td>@loan.ReturnDate.ToString("dd.MM.yyyy")</td>
         <td>
             <a asp-page="Details" asp-route-id="@loan.ID">Detalii</a>
-            <a asp-page="Edit" asp-route-id="@loan.ID">Editează</a>
-            <a class="danger" asp-page="Delete" asp-route-id="@loan.ID">Șterge</a>
+            @if (User.IsInRole("Admin")) { <a asp-page="Edit" asp-route-id="@loan.ID">Editează</a> }
+            @if (User.IsInRole("Admin")) { <a class="danger" asp-page="Delete" asp-route-id="@loan.ID">Șterge</a> }
         </td>
     </tr>
 }

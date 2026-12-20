@@ -9,4 +9,4 @@
     <dt>@Html.DisplayNameFor(m => m.Item.LastName)</dt>
     <dd>@Model.Item.LastName</dd>
 </dl>
-<div class="actions"><a asp-page="Edit" asp-route-id="@Model.Item.ID">Editează</a><a asp-page="Index">Înapoi la listă</a></div>
+<div class="actions">@if (User.IsInRole("Admin")) { <a asp-page="Edit" asp-route-id="@Model.Item.ID">Editează</a> }<a asp-page="Index">Înapoi la listă</a></div>

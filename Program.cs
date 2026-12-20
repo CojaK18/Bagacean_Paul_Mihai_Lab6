@@ -3,9 +3,16 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy("AdminPolicy", policy => policy.RequireRole("Admin")));
 builder.Services.AddRazorPages(options =>
 {
-    options.Conventions.AuthorizeFolder("/Members");
+    options.Conventions.AuthorizeFolder("/Books");
+    options.Conventions.AllowAnonymousToPage("/Books/Index");
+    options.Conventions.AllowAnonymousToPage("/Books/Details");
+    options.Conventions.AuthorizeFolder("/Members", "AdminPolicy");
+    options.Conventions.AuthorizeFolder("/Categories", "AdminPolicy");
+    options.Conventions.AuthorizeFolder("/Publishers", "AdminPolicy");
     options.Conventions.AuthorizeFolder("/Borrowings");
     options.Conventions.AddPageRoute("/Books/Index", "");
     options.Conventions.AddPageRoute("/Categories/Index", "Views/Categories/Index/{id:int?}");
@@ -33,6 +40,7 @@ using (var scope = app.Services.CreateScope())
 {
     await scope.ServiceProvider.GetRequiredService<LibraryContext>().Database.MigrateAsync();
     await scope.ServiceProvider.GetRequiredService<LibraryIdentityContext>().Database.MigrateAsync();
+    await IdentitySetup.InitializeAsync(scope.ServiceProvider, args.Contains("--demo-accounts"));
 }
 app.UseStaticFiles();
 app.UseRouting();

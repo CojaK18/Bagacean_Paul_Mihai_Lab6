@@ -1,7 +1,7 @@
 @page
 @model IndexModel
 @{ ViewData["Title"] = "Cărți"; }
-<div class="bar"><h1>Cărți</h1><a class="button" asp-page="Create">Adaugă carte</a></div>
+<div class="bar"><h1>Cărți</h1>@if (User.IsInRole("Admin")) { <a class="button" asp-page="Create">Adaugă carte</a> }</div>
 <form method="get" class="bar">
     <label asp-for="SearchString">Titlu sau autor</label>
     <input type="search" asp-for="SearchString" placeholder="Ex. Dune sau Frank Herbert" />
@@ -36,8 +36,8 @@
         <td><partial name="_Categories" model="item" /></td>
         <td>
             <a asp-page="Details" asp-route-id="@item.ID">Detalii</a>
-            <a asp-page="Edit" asp-route-id="@item.ID">Editează</a>
-            <a class="danger" asp-page="Delete" asp-route-id="@item.ID">Șterge</a>
+            @if (User.IsInRole("Admin")) { <a asp-page="Edit" asp-route-id="@item.ID">Editează</a> }
+            @if (User.IsInRole("Admin")) { <a class="danger" asp-page="Delete" asp-route-id="@item.ID">Șterge</a> }
         </td>
     </tr>
 }
